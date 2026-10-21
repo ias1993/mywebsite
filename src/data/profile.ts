@@ -97,7 +97,7 @@ export const skillGroups: { title: string; wide?: boolean; items: string[] }[] =
     wide: true,
     items: ['End-to-end journeys with shared browser sessions', 'Reusable helpers', 'Test data generation', 'Multi-user, role-based flows', 'Email OTP automation', 'Screenshot & log capture per step', 'Flaky-test hardening & retry logic'],
   },
-  { title: 'Performance testing', items: ['Apache JMeter', 'Locust (Python)', 'Load testing', 'Stress testing'] },
+  { title: 'Performance testing', items: ['Apache JMeter', 'Locust (Python)', 'Load testing', 'Stress testing', 'Endurance testing', 'Bottleneck analysis'] },
   { title: 'Reporting & tooling', items: ['Allure Reports', 'Pytest logging & artifacts', 'Jira REST API automation', 'Git / GitHub', 'PyCharm', 'AI-assisted test development (Claude Code)'] },
   { title: 'Test management', items: ['Jira', 'Azure DevOps', 'TestRail', 'ClickUp', 'Trello', 'Redmine', 'Excel'] },
   { title: 'Methodologies', items: ['SDLC / STLC', 'Agile / Scrum', 'Test strategy & planning', 'Requirement analysis', 'Bug life cycle', 'Release sign-off'] },
@@ -225,11 +225,92 @@ export const projects = [
   },
 ];
 
+/**
+ * Performance testing case study. Anonymised on purpose: the product is described only as
+ * "a B2B SaaS API" and bottlenecks as general patterns, with no product, endpoint or error names.
+ */
+export type StepState = 'stable' | 'slow' | 'saturated' | 'errors' | 'failing';
+export type Severity = 'Critical' | 'High' | 'Medium';
+
+export const performance = {
+  intro:
+    'Load, stress and endurance tests with Locust on a B2B SaaS API, replaying real browser traffic including live WebSocket events. The goal: prove the expected load is safe, find where the system breaks, and name the bottleneck behind it.',
+  areas: ['Load testing', 'Stress testing', 'Endurance (soak) testing', 'Real-traffic scenarios', 'WebSocket event timing', 'Bottleneck analysis', 'Capacity reporting'],
+  tests: [
+    {
+      kind: 'Load test',
+      setup: '20 concurrent users · 10 minutes',
+      verdict: 'Stable at the expected load',
+      tone: 'pass' as const,
+      figures: [
+        { value: '16.2', unit: 'req/s', label: 'throughput' },
+        { value: '0.81', unit: 's', label: 'median response' },
+        { value: '3.1', unit: 's', label: '95th percentile' },
+        { value: '0.08', unit: '%', label: 'error rate' },
+      ],
+      body: 'About 9,700 requests replaying real page views. Errors and latency stayed low, but the median was already 65% above the single-user baseline, an early sign of queueing.',
+    },
+    {
+      kind: 'Stress test',
+      setup: '20 → 200 users · 2-minute steps',
+      verdict: 'Breaking point at 150 users',
+      tone: 'fail' as const,
+      figures: [
+        { value: '~27', unit: 'req/s', label: 'throughput ceiling' },
+        { value: '13.3', unit: 's', label: 'p95 at 100 users' },
+        { value: '150', unit: 'users', label: 'errors start' },
+        { value: '5.7', unit: '%', label: 'error rate overall' },
+      ],
+      body: 'Users stepped up every 2 minutes until the system failed. Throughput levelled off near 27 req/s from 100 users, so extra users only lengthened the queue, and from 150 users server errors began.',
+    },
+  ],
+  steps: [
+    { users: 20, rps: 16.6, median: 0.9, p95: 3.1, failures: 0.04, state: 'stable' as StepState },
+    { users: 50, rps: 23.6, median: 1.9, p95: 7.7, failures: 0.09, state: 'slow' as StepState },
+    { users: 100, rps: 26.6, median: 3.4, p95: 13.3, failures: 0.33, state: 'saturated' as StepState },
+    { users: 150, rps: 27.1, median: 4.7, p95: 20.3, failures: 1.84, state: 'errors' as StepState },
+    { users: 200, rps: 28.7, median: 5.9, p95: 31.6, failures: 5.91, state: 'failing' as StepState },
+  ],
+  bottlenecks: [
+    {
+      severity: 'Critical' as Severity,
+      title: 'Database connection pool exhausted under peak load',
+      body: 'At the breaking point, requests waited for a free database connection until they timed out. Every endpoint failed at the same moment, which pointed to one shared resource rather than slow code in one place.',
+    },
+    {
+      severity: 'High' as Severity,
+      title: 'Throughput ceiling reached before errors',
+      body: 'From 50 to 200 users throughput barely grew (23.6 → 28.7 req/s) while response times rose at every step: the backend was at full capacity well before it started failing.',
+    },
+    {
+      severity: 'Medium' as Severity,
+      title: 'Redundant calls on every page view',
+      body: 'Shared navigation data was re-fetched on each page and, with background polling, made about half of all traffic. Caching it frees capacity for the screens users are waiting on.',
+    },
+    {
+      severity: 'Medium' as Severity,
+      title: 'Dashboard waits on its slowest widget',
+      body: 'The slowest page loads several widgets in parallel and is only ready when the slowest call returns, so one slow query sets the load time for the whole page.',
+    },
+    {
+      severity: 'Medium' as Severity,
+      title: 'Slow real-time connection setup',
+      body: 'Opening the live WebSocket connection took over 1.5 s even for a single user, several times longer than any event sent over it.',
+    },
+  ],
+  more: [
+    { title: 'Endurance · 20 users, 45 min', body: 'About 43,600 requests at 0.12% errors. Response times stayed flat for the whole run, so no memory or connection leak, and a short error burst recovered on its own.' },
+    { title: 'Realistic scenarios', body: 'Request mixes were recorded from the real frontend: 75% browsing users and 25% running full end-to-end workflows, with each page’s calls fired in parallel like a browser.' },
+    { title: 'Real-time events measured', body: 'For WebSocket features each event is timed from send until the server’s reply, so the live parts of the app are tested under load too, not only the REST calls.' },
+  ],
+};
+
 export const navLinks = [
   { id: 'impact', label: 'Impact' },
   { id: 'skills', label: 'Skills' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
+  { id: 'performance', label: 'Performance' },
   { id: 'about', label: 'Education' },
 ];
 
