@@ -43,13 +43,13 @@ export function Contact() {
             <div className="row">
               <span className="k">Based in</span>
               <span className="v">
-                {profile.location.city}, {profile.location.country}
+                Riyadh | Available Immediately
               </span>
             </div>
             <div className="row">
-              <span className="k">Open to</span>
+              <span className="k">Location</span>
               <span className="v">
-                {profile.relocation} relocation · {profile.notice}
+                Riyadh, KSA • Immediate Joiner
               </span>
             </div>
           </address>
