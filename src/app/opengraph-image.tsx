@@ -18,7 +18,7 @@ export default function OpengraphImage() {
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '72px 80px', background: '#F3F5F3', color: '#111A17', fontFamily: 'sans-serif' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, fontSize: 26, color: '#13804C' }}>
           <div style={{ width: 14, height: 14, borderRadius: 7, background: '#13804C' }} />
-          {'Open to roles · GCC & Europe relocation'}
+          {'Riyadh, KSA · Immediate Joiner'}
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ fontSize: 88, fontWeight: 800, letterSpacing: -3, lineHeight: 1 }}>{profile.name}</div>
