@@ -14,8 +14,8 @@ export const profile = {
   photo: '/imran.webp',
   location: { city: 'Karachi', country: 'Pakistan', countryCode: 'PK' },
   email: 'imranahmeds345@gmail.com',
-  phoneDisplay: '+92 347 290 7729',
-  phoneE164: '+923472907729',
+  phoneDisplay: '+966 59 764 0331',
+  phoneE164: '+966597640331',
   /** Add the LinkedIn profile URL here when available; it then appears in Contact and in JSON-LD sameAs. */
   linkedin: '',
   nationality: 'Pakistani',
