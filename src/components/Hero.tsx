@@ -8,7 +8,7 @@ export function Hero() {
         <div>
           <p className="status rise">
             <i aria-hidden="true" />
-            Open to roles · {profile.notice} · Relocation to {profile.relocation}
+            Location: Riyadh, KSA • Immediate Joiner
           </p>
           <h1 id="hero-title" className="rise d1">
             {profile.name}
