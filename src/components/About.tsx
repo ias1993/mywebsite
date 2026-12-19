@@ -22,7 +22,7 @@ export function About() {
             <h2>Availability</h2>
             <p className="v">{profile.notice}</p>
             <p>
-              {profile.nationality} national, open to relocation to the {profile.relocation.replace('&', 'and')}.
+              Based in Riyadh, Saudi Arabia and available to join immediately.
             </p>
           </div>
         </div>
