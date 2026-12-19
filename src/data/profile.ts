@@ -30,7 +30,7 @@ export const profile = {
 export const seo = {
   title: `${profile.name} | ${profile.title} (Python, Pytest, Selenium)`,
   description:
-    'Lead SQA Automation Engineer with 5+ years in SaaS, e-commerce and healthcare. Built a 650+ test Pytest + Selenium framework, automated 60% of a web app and cut critical checkout bugs by 30%. Open to GCC & Europe roles.',
+    'Lead SQA Automation Engineer with 5+ years in SaaS, e-commerce and healthcare. Built a 650+ test Pytest + Selenium framework, automated 60% of a web app and cut critical checkout bugs by 30%. Based in Riyadh, KSA, immediate joiner.',
   keywords: [
     'Imran Ahmed Siddiqui',
     'SQA Automation Engineer',
